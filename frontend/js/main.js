@@ -41,6 +41,7 @@ function resolveApiBase() {
   const saved = localStorage.getItem("corperpApiBase");
   if (saved) return saved.replace(/\/$/, "");
   if (window.CORPERP_API_BASE) return String(window.CORPERP_API_BASE).replace(/\/$/, "");
+  if (location.hostname.endsWith("vercel.app")) return "https://sistema-de-stock-corperp-api.onrender.com";
   if (location.protocol === "file:") return "http://127.0.0.1:5000";
   return "";
 }
