@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: sistema-de-stock-corperp-api
+    runtime: python
+    buildCommand: pip install -r backend/requirements.txt
+    startCommand: gunicorn backend.app:app
+    envVars:
+      - key: CORPERP_DB_ENGINE
+        value: sqlite
+      - key: CORPERP_DEBUG
+        value: "0"

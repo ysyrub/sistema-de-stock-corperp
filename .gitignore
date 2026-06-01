@@ -1,0 +1,11 @@
+backend/.venv/
+backend/__pycache__/
+backend/*.pyc
+backend/*.sqlite3
+backend/server.*.log
+.vercel/
+.render/
+node_modules/
+npm-debug.log*
+.DS_Store
+Thumbs.db

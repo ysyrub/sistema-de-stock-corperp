@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sistema de Stock CorpERP</title>
+    <link rel="stylesheet" href="css/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="side-nav" aria-label="Navegacion principal">
+        <div class="brand-block">
+          <div class="brand-logo">(ACA VA EL LOGO)</div>
+          <p class="brand-name">Sistema de Stock</p>
+          <p class="brand-meta">CorpERP Inventario POS</p>
+        </div>
+        <nav class="module-tabs" aria-label="Modulos operacionales">
+          <button class="tab-button active" data-module="pos" type="button">POS Web</button>
+          <button class="tab-button" data-module="logistica" type="button">Logistica</button>
+          <button class="tab-button" data-module="control" type="button">Control</button>
+        </nav>
+        <div class="server-box">
+          <span class="status-dot" id="serverDot"></span>
+          <span id="serverStatus">Conectando API...</span>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <section class="topbar">
+          <div>
+            <p class="eyebrow">Sistema de Stock CorpERP</p>
+            <h1>Inventario, venta, retiro y despacho sin recargar pantalla</h1>
+          </div>
+          <div class="api-box">
+            <label for="apiBaseInput">API</label>
+            <input id="apiBaseInput" type="url" placeholder="http://127.0.0.1:5000">
+            <button id="saveApiBase" type="button">Guardar</button>
+          </div>
+        </section>
+
+        <section class="module active" id="module-pos">
+          <div class="split-layout">
+            <section class="panel pos-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Punto de venta</p>
+                  <h2>Escaneo rapido</h2>
+                </div>
+                <select id="printFormat" aria-label="Formato de impresion">
+                  <option value="invoice">Factura corporativa A4</option>
+                  <option value="ticket">Ticket POS 80mm</option>
+                  <option value="pickup">Ticket de retiro</option>
+                </select>
+              </div>
+
+              <label class="scan-label" for="barcodeInput">Codigo de barras</label>
+              <div class="scan-row">
+                <input id="barcodeInput" type="text" inputmode="numeric" autocomplete="off" placeholder="Escanea o escribe 7501055310012 y presiona Enter">
+                <button id="scanButton" type="button">Agregar</button>
+              </div>
+
+              <div class="quick-products" id="quickProducts" aria-label="Productos demo"></div>
+
+              <div class="cart-shell">
+                <table class="cart-table">
+                  <thead>
+                    <tr>
+                      <th>Producto</th>
+                      <th>Cant.</th>
+                      <th>Precio</th>
+                      <th>IVA</th>
+                      <th>Total</th>
+                      <th></th>
+                    </tr>
+                  </thead>
+                  <tbody id="cartBody">
+                    <tr class="empty-row"><td colspan="6">El carrito esta listo para recibir escaneos.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <aside class="panel summary-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Resumen fiscal</p>
+                  <h2>Caja activa</h2>
+                </div>
+              </div>
+              <label for="customerName">Cliente</label>
+              <input id="customerName" type="text" value="Cliente mostrador">
+              <label for="customerDocument">Documento</label>
+              <input id="customerDocument" type="text" value="SIN-DOCUMENTO">
+              <label for="paymentMethod">Metodo de pago</label>
+              <select id="paymentMethod">
+                <option value="EFECTIVO">Efectivo pagado</option>
+                <option value="TARJETA">Tarjeta pagada</option>
+                <option value="TRANSFERENCIA">Transferencia pagada</option>
+                <option value="CREDITO">Credito pendiente</option>
+              </select>
+              <dl class="totals">
+                <div><dt>Subtotal</dt><dd id="subtotalValue">0.0000</dd></div>
+                <div><dt>IVA</dt><dd id="taxValue">0.0000</dd></div>
+                <div><dt>Costo estimado</dt><dd id="costValue">0.0000</dd></div>
+                <div class="grand"><dt>Total</dt><dd id="totalValue">0.0000</dd></div>
+              </dl>
+              <button id="completeSale" class="primary-action" type="button">Procesar venta</button>
+              <button id="printButton" class="secondary-action" type="button">Imprimir formato</button>
+              <div class="notice" id="saleNotice">Los tickets de retiro se crean al procesar una venta.</div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="module" id="module-logistica">
+          <div class="warehouse-layout">
+            <section class="panel warehouse-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Almacen</p>
+                  <h2>Verificacion de retiro</h2>
+                </div>
+              </div>
+              <label class="scan-label" for="dispatchInput">Ticket, paquete o pedido</label>
+              <div class="scan-row">
+                <input id="dispatchInput" type="text" autocomplete="off" placeholder="Ej: RET-1001-PAGADO">
+                <button id="dispatchButton" type="button">Verificar</button>
+              </div>
+              <div class="warehouse-result neutral" id="dispatchResult">
+                Escanea un ticket. Demo autorizado: RET-1001-PAGADO. Demo retenido: RET-1002-PENDIENTE.
+              </div>
+            </section>
+
+            <section class="panel warehouse-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Despacho</p>
+                  <h2>Salida documentada</h2>
+                </div>
+              </div>
+              <div class="dispatch-facts" id="dispatchFacts">
+                <p>No hay despacho activo.</p>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <section class="module" id="module-control">
+          <div class="panel control-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Datos demo</p>
+                <h2>Productos y codigos disponibles</h2>
+              </div>
+              <button id="refreshProducts" type="button">Actualizar</button>
+            </div>
+            <div class="product-grid" id="productGrid"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <section class="print-surface" id="printSurface" aria-hidden="true"></section>
+
+    <script src="js/main.js"></script>
+  </body>
+</html>
