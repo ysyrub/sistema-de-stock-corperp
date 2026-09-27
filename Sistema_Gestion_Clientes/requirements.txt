@@ -1,0 +1,20 @@
+# Fijamos la biblioteca de widgets utilizada y verificada por este proyecto.
+customtkinter==5.2.2
+# Fijamos el soporte de imágenes e iconos incluido en el ejecutable.
+Pillow==12.1.1
+# Fijamos la herramienta para generar el ejecutable de Windows sin consola.
+pyinstaller==6.19.0
+# Fijamos la detección de tema requerida por CustomTkinter.
+darkdetect==0.8.0
+# Fijamos la interpretación de versiones utilizada por las dependencias.
+packaging==26.3
+# Fijamos el análisis de dependencias del empaquetador.
+altgraph==0.17.5
+# Fijamos los hooks que recopilan bibliotecas y recursos durante la compilación.
+pyinstaller-hooks-contrib==2026.7
+# Fijamos las herramientas de metadatos requeridas por PyInstaller.
+setuptools==84.0.0
+# Fijamos la manipulación del ejecutable PE únicamente en Windows.
+pefile==2024.8.26; sys_platform == 'win32'
+# Fijamos el acceso a recursos nativos requerido para compilar en Windows.
+pywin32-ctypes==0.2.3; sys_platform == 'win32'

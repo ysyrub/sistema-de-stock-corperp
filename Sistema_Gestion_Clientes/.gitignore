@@ -1,0 +1,19 @@
+# Excluimos el entorno local y las cachés que se reconstruyen desde los requisitos.
+venv/
+__pycache__/
+*.pyc
+# Excluimos datos personales, respaldos y registros generados durante el uso.
+database/*.db*
+*.db
+*.db-wal
+*.db-shm
+error_log.txt*
+smoke_result.json
+# El marcador de sesión es un recurso local creado y bloqueado por el sistema operativo.
+.nexus.lock
+# Excluimos los temporales y productos binarios que se generan al compilar.
+build/
+dist/
+*.spec
+# Los registros de verificación local no forman parte de los fuentes mantenidos.
+/*.log
